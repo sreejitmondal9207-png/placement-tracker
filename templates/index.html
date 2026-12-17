@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Placement Tracker</title>
+</head>
+<body>
+    <h1>Placement Tracker</h1>
+
+    <h2>Add application</h2>
+    <form action="/add" method="POST">
+        <input name="company" placeholder="Company" required>
+        <input name="role" placeholder="Role" required>
+        <select name="status">
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+        </select>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>Your applications</h2>
+    <table border="1" cellpadding="6">
+        <tr><th>Company</th><th>Role</th><th>Status</th></tr>
+        {% for a in applications %}
+        <tr>
+            <td>{{ a.company }}</td>
+            <td>{{ a.role }}</td>
+            <td>{{ a.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
