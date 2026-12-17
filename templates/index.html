@@ -8,7 +8,7 @@
 
     <h2>Add application</h2>
     <form action="/add" method="POST">
-        <input name="company" placeholder="Company" required>
+              <input name="company" placeholder="Company" required>
         <input name="role" placeholder="Role" required>
         <select name="status">
             <option>Applied</option>
@@ -21,12 +21,17 @@
 
     <h2>Your applications</h2>
     <table border="1" cellpadding="6">
-        <tr><th>Company</th><th>Role</th><th>Status</th></tr>
+        <tr><th>Company</th><th>Role</th><th>Status</th><th>Action</th></tr>
         {% for a in applications %}
         <tr>
             <td>{{ a.company }}</td>
             <td>{{ a.role }}</td>
             <td>{{ a.status }}</td>
+            <td>
+                <form action="/delete/{{ a.id }}" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
         </tr>
         {% endfor %}
     </table>

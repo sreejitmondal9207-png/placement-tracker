@@ -42,6 +42,14 @@ def add():
     conn.close()
     return redirect("/")
 
+@app.route("/delete/<int:id>", methods=["POST"])
+def delete(id):
+    conn = get_db()
+    conn.execute("DELETE FROM applications WHERE id = ?", (id,))
+    conn.commit()
+    conn.close()
+    return redirect("/")
+
 init_db()
 
 if __name__ == "__main__":
