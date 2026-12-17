@@ -50,6 +50,17 @@ def delete(id):
     conn.close()
     return redirect("/")
 
+@app.route("/update/<int:id>", methods=["POST"])
+def update(id):
+    conn = get_db()
+    conn.execute(
+        "UPDATE applications SET status = ? WHERE id = ?",
+        (request.form["status"], id),
+    )
+    conn.commit()
+    conn.close()
+    return redirect("/")
+
 init_db()
 
 if __name__ == "__main__":

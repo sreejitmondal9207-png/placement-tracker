@@ -26,7 +26,16 @@
         <tr>
             <td>{{ a.company }}</td>
             <td>{{ a.role }}</td>
-            <td>{{ a.status }}</td>
+            <td>
+                 <form action="/update/{{ a.id }}" method="POST">
+        <select name="status">
+            {% for s in ["Applied", "Interview", "Offer", "Rejected"] %}
+            <option {% if a.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Update</button>
+    </form>
+ </td>
             <td>
                 <form action="/delete/{{ a.id }}" method="POST">
                     <button type="submit">Delete</button>
