@@ -28,8 +28,21 @@ def home():
     applications = conn.execute(
         "SELECT * FROM applications ORDER BY id DESC"
     ).fetchall()
+    rows = conn.execute(
+        "SELECT status, COUNT(*) AS n FROM applications GROUP BY status"
+    ).fetchall()
     conn.close()
-    return render_template("index.html", applications=applications)
+
+    counts = {"Applied": 0, "Interview": 0, "Offer": 0, "Rejected": 0}
+    for r in rows:
+        counts[r["status"]] = r["n"]
+
+    return render_template(
+        "index.html",
+        applications=applications,
+        counts=counts,
+        total=len(applications),
+    )
 
 @app.route("/add", methods=["POST"])
 def add():

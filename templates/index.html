@@ -5,7 +5,14 @@
 </head>
 <body>
     <h1>Placement Tracker</h1>
-
+    <h2>Summary</h2>
+<p>
+    Total: {{ total }} |
+    Applied: {{ counts["Applied"] }} |
+    Interview: {{ counts["Interview"] }} |
+    Offer: {{ counts["Offer"] }} |
+    Rejected: {{ counts["Rejected"] }}
+</p>
     <h2>Add application</h2>
     <form action="/add" method="POST">
               <input name="company" placeholder="Company" required>
