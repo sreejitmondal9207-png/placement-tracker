@@ -1,0 +1,83 @@
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f4f6fb;
+    color: #1f2937;
+    margin: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+h1 { margin-bottom: 4px; }
+.subtitle { color: #6b7280; margin-top: 0; }
+h2 { margin-top: 32px; font-size: 1.1rem; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid #9ca3af;
+    display: flex;
+    flex-direction: column;
+}
+.card .num { font-size: 1.8rem; font-weight: 700; }
+.card .label { color: #6b7280; font-size: 0.85rem; }
+.card.total { border-top-color: #6366f1; }
+.card.applied { border-top-color: #3b82f6; }
+.card.interview { border-top-color: #f59e0b; }
+.card.offer { border-top-color: #10b981; }
+.card.rejected { border-top-color: #ef4444; }
+
+.add-form { display: flex; flex-wrap: wrap; gap: 8px; }
+
+input, select, button {
+    font: inherit;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+input { flex: 1; min-width: 140px; }
+
+button {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+button:hover { background: #4338ca; }
+button.danger { background: #ef4444; }
+button.danger:hover { background: #dc2626; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #eef0f4;
+}
+th {
+    background: #f9fafb;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b7280;
+}
+td form { display: flex; gap: 6px; margin: 0; }
+.empty { text-align: center; color: #6b7280; }

@@ -1,21 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Placement Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+<div class="container">
     <h1>Placement Tracker</h1>
-    <h2>Summary</h2>
-<p>
-    Total: {{ total }} |
-    Applied: {{ counts["Applied"] }} |
-    Interview: {{ counts["Interview"] }} |
-    Offer: {{ counts["Offer"] }} |
-    Rejected: {{ counts["Rejected"] }}
-</p>
+    <p class="subtitle">Track every internship and job application in one place.</p>
+
+    <div class="cards">
+        <div class="card total"><span class="num">{{ total }}</span><span class="label">Total</span></div>
+        <div class="card applied"><span class="num">{{ counts["Applied"] }}</span><span class="label">Applied</span></div>
+        <div class="card interview"><span class="num">{{ counts["Interview"] }}</span><span class="label">Interview</span></div>
+        <div class="card offer"><span class="num">{{ counts["Offer"] }}</span><span class="label">Offer</span></div>
+        <div class="card rejected"><span class="num">{{ counts["Rejected"] }}</span><span class="label">Rejected</span></div>
+    </div>
+
     <h2>Add application</h2>
-    <form action="/add" method="POST">
-              <input name="company" placeholder="Company" required>
+    <form class="add-form" action="/add" method="POST">
+        <input name="company" placeholder="Company" required>
         <input name="role" placeholder="Role" required>
         <select name="status">
             <option>Applied</option>
@@ -27,29 +33,32 @@
     </form>
 
     <h2>Your applications</h2>
-    <table border="1" cellpadding="6">
+    <table>
         <tr><th>Company</th><th>Role</th><th>Status</th><th>Action</th></tr>
         {% for a in applications %}
         <tr>
             <td>{{ a.company }}</td>
             <td>{{ a.role }}</td>
             <td>
-                 <form action="/update/{{ a.id }}" method="POST">
-        <select name="status">
-            {% for s in ["Applied", "Interview", "Offer", "Rejected"] %}
-            <option {% if a.status == s %}selected{% endif %}>{{ s }}</option>
-            {% endfor %}
-        </select>
-        <button type="submit">Update</button>
-    </form>
- </td>
+                <form action="/update/{{ a.id }}" method="POST">
+                    <select name="status">
+                        {% for s in ["Applied", "Interview", "Offer", "Rejected"] %}
+                        <option {% if a.status == s %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+            </td>
             <td>
                 <form action="/delete/{{ a.id }}" method="POST">
-                    <button type="submit">Delete</button>
+                    <button type="submit" class="danger">Delete</button>
                 </form>
             </td>
         </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty">No applications yet. Add your first one above.</td></tr>
         {% endfor %}
     </table>
+</div>
 </body>
 </html>
