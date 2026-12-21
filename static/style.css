@@ -81,3 +81,8 @@ th {
 }
 td form { display: flex; gap: 6px; margin: 0; }
 .empty { text-align: center; color: #6b7280; }
+a { color: #4f46e5; }
+.topbar { display: flex; justify-content: space-between; align-items: center; }
+.auth { max-width: 380px; }
+.auth-form { display: flex; flex-direction: column; gap: 10px; }
+.error { background: #fee2e2; color: #b91c1c; padding: 10px 12px; border-radius: 8px; }

@@ -8,9 +8,11 @@
 </head>
 <body>
 <div class="container">
+    <div class="topbar">
     <h1>Placement Tracker</h1>
-    <p class="subtitle">Track every internship and job application in one place.</p>
-
+    <span>{{ session["username"] }} · <a href="/logout">Log out</a></span>
+</div>
+<p class="subtitle">Track every internship and job application in one place.</p>
     <div class="cards">
         <div class="card total"><span class="num">{{ total }}</span><span class="label">Total</span></div>
         <div class="card applied"><span class="num">{{ counts["Applied"] }}</span><span class="label">Applied</span></div>
