@@ -23,6 +23,7 @@
 
     <h2>Add application</h2>
     <form class="add-form" action="/add" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input name="company" placeholder="Company" required>
         <input name="role" placeholder="Role" required>
         <select name="status">
@@ -43,6 +44,7 @@
             <td>{{ a.role }}</td>
             <td>
                 <form action="/update/{{ a.id }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <select name="status">
                         {% for s in ["Applied", "Interview", "Offer", "Rejected"] %}
                         <option {% if a.status == s %}selected{% endif %}>{{ s }}</option>
@@ -53,6 +55,7 @@
             </td>
             <td>
                 <form action="/delete/{{ a.id }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <button type="submit" class="danger">Delete</button>
                 </form>
             </td>
