@@ -6,6 +6,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from flask_wtf.csrf import CSRFProtect
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
+from datetime import date
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-secret-change-me")
@@ -41,6 +42,8 @@ def init_db():
             company TEXT NOT NULL,
             role TEXT NOT NULL,
             status TEXT NOT NULL,
+            applied_on TEXT NOT NULL,
+            notes TEXT DEFAULT '',
             FOREIGN KEY (user_id) REFERENCES users (id)
         )
     """)
@@ -138,8 +141,16 @@ def home():
 def add():
     conn = get_db()
     conn.execute(
-        "INSERT INTO applications (user_id, company, role, status) VALUES (?, ?, ?, ?)",
-        (session["user_id"], request.form["company"], request.form["role"], request.form["status"]),
+        "INSERT INTO applications (user_id, company, role, status, applied_on, notes) "
+        "VALUES (?, ?, ?, ?, ?, ?)",
+        (
+            session["user_id"],
+            request.form["company"],
+            request.form["role"],
+            request.form["status"],
+            request.form.get("applied_on") or date.today().isoformat(),
+            request.form.get("notes", "").strip(),
+        ),
     )
     conn.commit()
     conn.close()

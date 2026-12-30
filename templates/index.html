@@ -32,16 +32,20 @@
             <option>Offer</option>
             <option>Rejected</option>
         </select>
+        <input type="date" name="applied_on">
+        <input name="notes" placeholder="Notes (optional)">
         <button type="submit">Add</button>
     </form>
 
     <h2>Your applications</h2>
     <table>
-        <tr><th>Company</th><th>Role</th><th>Status</th><th>Action</th></tr>
+        <tr><th>Company</th><th>Role</th><th>Date</th><th>Notes</th><th>Status</th><th>Action</th></tr>
         {% for a in applications %}
         <tr>
             <td>{{ a.company }}</td>
             <td>{{ a.role }}</td>
+            <td>{{ a.applied_on }}</td>
+            <td>{{ a.notes }}</td>
             <td>
                 <form action="/update/{{ a.id }}" method="POST">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -61,7 +65,7 @@
             </td>
         </tr>
         {% else %}
-        <tr><td colspan="4" class="empty">No applications yet. Add your first one above.</td></tr>
+        <tr><td colspan="6" class="empty">No applications yet. Add your first one above.</td></tr>
         {% endfor %}
     </table>
 </div>
